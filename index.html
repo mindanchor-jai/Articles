@@ -1,343 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mind Anchor Library — Archive</title>
-<meta name="description" content="A curated library of essays, frameworks, and psychological systems exploring identity, pressure, decision-making, and the invisible patterns shaping human performance.">
-<link rel="icon" href="Icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Knowledge · Articles by Topic · Mind Anchor</title>
+<meta name="description" content="Every Mind Anchor Topic: the main article that makes its argument, and the Micro Articles that teach it one idea at a time. Free to read.">
+<meta property="og:title" content="Mind Anchor · Knowledge">
+<meta property="og:image" content="https://mindanchors.com/assets/home/share.jpg">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/ma.css">
+<link rel="icon" href="/assets/emblem.svg">
 <style>
-  :root{
-    --navy-950:#05070d;
-    --navy-900:#0a0f1c;
-    --navy-850:#0d1424;
-    --navy-800:#111a30;
-    --navy-700:#1c2740;
-    --line:rgba(216,190,140,0.18);
-    --line-soft:rgba(216,190,140,0.10);
-    --gold-300:#e9d19c;
-    --gold-400:#d3ac5c;
-    --gold-600:#a9822f;
-    --ivory:#f2ede1;
-    --muted:#93a0b8;
-    --muted-soft:#5f6a80;
-    --serif:'Cormorant Garamond', Georgia, serif;
-    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --maxw:1240px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--navy-950);
-    color:var(--ivory);
-    font-family:var(--sans);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  img{max-width:100%; display:block;}
-  a{color:inherit; text-decoration:none;}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 48px;}
-  section{position:relative; padding:110px 0;}
-  .eyebrow{
-    font-family:var(--sans); font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--gold-400); font-weight:600; display:flex; align-items:center; gap:14px; margin-bottom:22px;
-  }
-  .eyebrow::after{content:""; flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,var(--gold-600),transparent);}
-  h1,h2,h3{font-family:var(--serif); font-weight:500; letter-spacing:-0.01em; color:var(--ivory);}
-  h2{font-size:44px; line-height:1.15;}
-  p{color:var(--muted); font-size:16.5px;}
-  .btn-ghost{
-    display:inline-flex; align-items:center; gap:8px; color:var(--gold-300); font-size:14.5px; font-weight:500;
-    border-bottom:1px solid var(--line); padding-bottom:2px; transition:border-color .2s ease, color .2s ease;
-    width:fit-content;
-  }
-  .btn-ghost:hover{color:var(--gold-400); border-color:var(--gold-400);}
-  .divider{height:1px; background:var(--line-soft); width:100%;}
-  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease;}
-  .reveal.in{opacity:1; transform:translateY(0);}
-
-  /* HEADER */
-  header{
-    position:sticky; top:0; z-index:50; background:rgba(6,9,16,0.86); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line-soft);
-  }
-  .header-inner{
-    max-width:var(--maxw); margin:0 auto; padding:0 48px; height:78px;
-    display:flex; align-items:center; justify-content:space-between;
-  }
-  .brand{display:flex; align-items:center; gap:12px;}
-  .brand img{height:36px; width:36px; border-radius:2px;}
-  .brand span{font-family:var(--serif); font-size:22px; letter-spacing:0.01em; color:var(--ivory);}
-  .socials{display:flex; align-items:center; gap:22px;}
-  .socials a{color:var(--ivory); opacity:0.75; transition:opacity .2s ease, color .2s ease;}
-  .socials a:hover{opacity:1; color:var(--gold-400);}
-  .socials svg{width:17px; height:17px; display:block;}
-
-  /* HERO */
-  .hero{padding-top:96px; padding-bottom:100px; overflow:hidden;}
-  .hero-bg{
-    position:absolute; inset:0; z-index:0;
-    background:
-      radial-gradient(ellipse 700px 500px at 82% 28%, rgba(211,172,92,0.16), transparent 60%),
-      radial-gradient(ellipse 900px 700px at 90% 90%, rgba(24,38,66,0.9), transparent 65%),
-      linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-950) 100%);
-  }
-  .hero-rings{position:absolute; right:6%; top:50%; transform:translateY(-50%); width:520px; height:520px; opacity:0.55; z-index:0;}
-  .hero-inner{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 48px;}
-  .hero-tag{font-family:var(--sans); font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold-400); font-weight:600; margin-bottom:26px;}
-  .hero h1{font-size:clamp(42px,5.2vw,68px); line-height:1.08; color:var(--ivory); max-width:12ch;}
-  .hero h1 em{font-style:normal; color:var(--gold-300);}
-  .hero p{margin-top:26px; max-width:52ch; font-size:18px; color:var(--muted);}
-  .pills{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px;}
-  .pill{
-    font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; font-weight:600;
-    color:var(--gold-300); border:1px solid var(--line); padding:9px 16px;
-  }
-
-  /* LIBRARY GRID */
-  .lib{padding-top:90px;}
-  .lib-head{display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:50px; flex-wrap:wrap;}
-  .lib-head h2{font-size:40px; max-width:14ch;}
-  .lib-count{font-size:14.5px; color:var(--muted-soft);}
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line-soft); border-left:1px solid var(--line-soft);}
-  .card{
-    position:relative; display:flex; flex-direction:column; padding:40px 34px 36px;
-    border-right:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
-    background:linear-gradient(160deg, var(--navy-850), var(--navy-950));
-    transition:background .3s ease, border-color .3s ease;
-    overflow:hidden;
-  }
-  .card::before{
-    content:""; position:absolute; top:-70px; right:-70px; width:200px; height:200px; border-radius:50%;
-    border:1px solid var(--line-soft); box-shadow:0 0 0 34px rgba(216,190,140,0.03), 0 0 0 68px rgba(216,190,140,0.02);
-    opacity:0.8; transition:opacity .3s ease;
-  }
-  .card:hover{background:linear-gradient(160deg, var(--navy-800), var(--navy-900));}
-  .card:hover .btn-ghost{color:var(--gold-400); border-color:var(--gold-400);}
-  .card > *{position:relative;}
-  .num{font-family:var(--serif); font-size:40px; color:var(--gold-300); line-height:1; margin-bottom:22px;}
-  .tag{font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-400); font-weight:600; margin-bottom:14px;}
-  .card h3{font-size:30px; line-height:1.2; margin-bottom:16px; max-width:16ch;}
-  .card p{font-size:15px; line-height:1.7; margin-bottom:32px;}
-  .card .btn-ghost{margin-top:auto;}
-
-  /* FOOTER */
-  footer{padding:80px 0 34px; border-top:1px solid var(--line-soft);}
-  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px;}
-  .footer-brand{font-family:var(--serif); font-size:24px; color:var(--ivory); margin-bottom:16px;}
-  .footer-col h4{font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-400); font-weight:600; margin-bottom:18px;}
-  .footer-col ul{list-style:none; display:flex; flex-direction:column; gap:12px;}
-  .footer-col a{color:var(--muted); font-size:14.5px; transition:color .2s ease;}
-  .footer-col a:hover{color:var(--gold-300);}
-  .footer-bottom{margin-top:70px; padding-top:26px; border-top:1px solid var(--line-soft); font-size:12.5px; color:var(--muted-soft);}
-
-  @media (max-width:980px){
-    .wrap, .hero-inner, .header-inner{padding:0 28px;}
-    section{padding:76px 0;}
-    .hero{padding-top:70px; padding-bottom:70px;}
-    .hero-rings{width:340px; height:340px; right:-60px; opacity:0.35;}
-    .grid{grid-template-columns:1fr 1fr;}
-    .footer-grid{grid-template-columns:1fr 1fr; row-gap:40px;}
-  }
-  @media (max-width:600px){
-    h2{font-size:32px !important;}
-    .hero h1{font-size:38px !important;}
-    .socials{gap:16px;}
-    .grid{grid-template-columns:1fr;}
-    .card{padding:34px 26px 30px;}
-    .footer-grid{grid-template-columns:1fr; gap:34px;}
-  }
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0 0 .8em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
+.cover{background:var(--navy);color:var(--ivory);padding:clamp(44px,6vw,84px) max(5vw,16px) clamp(36px,4vw,60px)}
+.cover .in,.wrap{max-width:1100px;margin:0 auto}
+.cover .eyebrow{color:var(--gold)}
+.cover h1{font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px;color:var(--ivory)}
+.cover p{max-width:40em;opacity:.9}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;border-top:1px solid rgba(226,184,78,.35);padding-top:20px}
+.how b{display:block;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:19px;color:var(--gold);margin-bottom:4px}
+.how span{font-size:15px;opacity:.85}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.wrap{padding:clamp(36px,5vw,64px) max(5vw,16px) clamp(56px,7vw,96px)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);padding:22px 26px;margin-bottom:36px}
+.now h2{font-size:24px;color:var(--navy);margin:6px 0 6px}
+.now p{margin:0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:2px;font:600 15px Figtree,sans-serif;background:var(--navy);color:var(--ivory);text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.now{grid-template-columns:1fr}}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.topics{grid-template-columns:1fr}}
+.t{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);padding:24px 26px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+.t:hover{transform:translateY(-4px);box-shadow:0 18px 34px -24px rgba(11,18,56,.55);border-color:var(--deep)}
+.t .code{font-family:Cinzel,serif;font-weight:600;letter-spacing:.14em;color:var(--deep);font-size:14px}
+.t h3{font-size:24px;color:var(--navy)}
+.t p{margin:0;color:var(--mute);font-size:15px}
+.t .meta{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--navy)}
+.t .meta span:last-child{border-bottom:1px solid var(--gold)}
+.note{font-size:14px;color:var(--mute);margin-top:30px}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <a href="https://mindanchor-jai.github.io/" class="brand">
-      <img src="Icon.png" alt="Mind Anchor emblem">
-      <span>Mind.Anchor</span>
-    </a>
-    <nav class="socials">
-      <a href="https://www.linkedin.com/in/jainakra" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/mind.anchor_jai/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-      </a>
-      <a href="https://x.com/MindAnchor_Jai" target="_blank" rel="noopener" aria-label="X">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.9 10.6 21.2 3h-1.9l-6.3 6.6L8 3H3l7.4 9.9L3 21h1.9l6.7-7 5.4 7H22l-8.1-10.4Zm-2.4 2.5-.8-1L5.6 4.3h2.2l4.9 6.3.8 1 6.4 8.3h-2.2l-5.2-6.8Z"/></svg>
-      </a>
-      <a href="https://www.youtube.com/@MindAnchor_Jai" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.4-2.5-4.4-2.5Z" fill="currentColor" stroke="none"/></svg>
-      </a>
-    </nav>
+<div id="ma-header"></div>
+<header class="cover"><div class="in">
+  <span class="eyebrow">Knowledge · Free to read</span>
+  <h1>Every Topic, from its argument to its smallest idea.</h1>
+  <p>Each Topic examines one pattern over several weeks. Its main article makes the full case; its Micro Articles each teach one thing a person must see to understand it.</p>
+  <div class="how">
+    <div><b>Main article</b><span>The argument of the Topic: the pattern, the evidence, the distinction, and where it does not apply.</span></div>
+    <div><b>Micro Articles</b><span>Short pieces, each complete on its own.</span></div>
+    <div><b>Episodes</b><span>One realization a week, with a Workbook and a Self-check. On the <a href="/#topics" style="color:var(--gold)">homepage</a>.</span></div>
   </div>
-</header>
+</div></header>
 
-<main>
+<main class="wrap">
+  <div class="now">
+    <div><span class="eyebrow">T07 · Current Topic</span><h2>The Occupant–Relationship Distinction</h2><p>Starting again with its first Episode. New Episodes appear every Monday on the homepage.</p></div>
+    <a class="btn" href="/#topics">See this week's Episode</a>
+  </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <svg class="hero-rings" viewBox="0 0 500 500" fill="none">
-      <circle cx="250" cy="250" r="230" stroke="var(--gold-400)" stroke-opacity="0.14"/>
-      <circle cx="250" cy="250" r="170" stroke="var(--gold-400)" stroke-opacity="0.2"/>
-      <circle cx="250" cy="250" r="110" stroke="var(--gold-400)" stroke-opacity="0.3"/>
-      <line x1="250" y1="20" x2="250" y2="480" stroke="var(--gold-400)" stroke-opacity="0.16"/>
-      <line x1="20" y1="250" x2="480" y2="250" stroke="var(--gold-400)" stroke-opacity="0.16"/>
-      <path d="M250 190 v150 M225 200 h50 M215 300 q35 45 70 0" stroke="var(--gold-300)" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <circle cx="250" cy="180" r="14" stroke="var(--gold-300)" stroke-width="3"/>
-    </svg>
-    <div class="hero-inner">
-      <div class="hero-tag">Mind Anchor Library</div>
-      <h1>The <em>Archive.</em></h1>
-      <p>A curated library of essays, frameworks, and psychological systems exploring identity, pressure, decision-making, and the invisible patterns shaping human performance.</p>
-      <div class="pills">
-        <span class="pill">Essays</span>
-        <span class="pill">Frameworks</span>
-        <span class="pill">Systems Thinking</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap"><div class="divider"></div></div>
-
-  <!-- LIBRARY -->
-  <section class="lib">
-    <div class="wrap">
-      <div class="lib-head reveal">
-        <div>
-          <div class="eyebrow">Previous Topics</div>
-          <h2>Ideas worth looking beneath.</h2>
-        </div>
-        <div class="lib-count">7 entries</div>
-      </div>
-
-      <div class="grid">
-        <article class="card reveal">
-          <div class="num">01</div>
-          <div class="tag">Identity · Resilience</div>
-          <h3>Greatness Is Earned</h3>
-          <p>“The original winner is someone who loses — because that person knows the real value of winning.”</p>
-          <a class="btn-ghost" href="Greatness.html">Open Article
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card reveal">
-          <div class="num">02</div>
-          <div class="tag">Culture · Conditioning</div>
-          <h3>The Identity That Was Edited</h3>
-          <p>You did not lose your culture. You were taught to doubt it. This is how it happened — and what you do now.</p>
-          <a class="btn-ghost" href="The Identity That Was Edited/index.html">Open Folder
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card reveal">
-          <div class="num">03</div>
-          <div class="tag">Anger · Decision Systems</div>
-          <h3>The Proximity OS</h3>
-          <p>The hidden architecture of how anger corrupts the decisions you believe you are making for yourself.</p>
-          <a class="btn-ghost" href="Anger Series/index.html">Open Folder
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card reveal">
-          <div class="num">04</div>
-          <div class="tag">Happiness · Mental Models</div>
-          <h3>The Arrival Myth</h3>
-          <p>The hidden architecture of why happiness disappears the moment you finally reach what you wanted.</p>
-          <a class="btn-ghost" href="The Arrival Myth/index.html">Open Folder
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card reveal">
-          <div class="num">05</div>
-          <div class="tag">Causation · Accountability</div>
-          <h3>The Catalyst-Cause Distinction</h3>
-          <p>A diagnostic framework for distinguishing catalysts from complete causes, clarifying how influence, agency, responsibility, and underlying conditions shape what follows.</p>
-          <a class="btn-ghost" href="Catalyst–Cause Distinction/index.html">Open Folder
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card reveal">
-          <div class="num">06</div>
-          <div class="tag">Capability · Self-Trust</div>
-          <h3>Confidence Through Evidence</h3>
-          <p>How experience becomes evidence, gradually transforming confidence, action, and self-understanding.</p>
-          <a class="btn-ghost" href="Confidence Through Evidence/index.html">Open Folder
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-
-        <article class="card reveal">
-          <div class="num">07</div>
-          <div class="tag">Equality · Social Structure</div>
-          <h3>The Occupant-Relationship Distinction</h3>
-          <p>On male dominance, feminism, and the meaning of equality. Genuine equality requires dismantling the structure of dominance rather than transferring its authority from one group to another.</p>
-          <a class="btn-ghost" href="Occupant-Relationship Distinction/index.html">Open Folder
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
+  <span class="eyebrow">Completed Topics</span>
+  <h2 style="font-size:clamp(26px,3vw,34px);color:var(--navy);margin:8px 0 22px">Read any Topic from the beginning</h2>
+  <div class="topics">
+    <a class="t" href="Confidence%20Through%20Evidence/index.html"><span class="code">T06</span><h3>Confidence Through Evidence</h3><p>Confidence not as certainty or a trait you have beforehand, but as something built through action, reflection, learning and evidence.</p><div class="meta"><span>Main article · 8 Micro Articles</span><span>Open the Topic →</span></div></a>
+    <a class="t" href="Catalyst%E2%80%93Cause%20Distinction/index.html"><span class="code">T05</span><h3>The Catalyst–Cause Distinction</h3><p>Telling a catalyst from a complete cause, and where influence ends, agency begins, and responsibility belongs.</p><div class="meta"><span>Main article · 3 Micro Articles</span><span>Open the Topic →</span></div></a>
+    <a class="t" href="The%20Arrival%20Myth/index.html"><span class="code">T04</span><h3>The Arrival Myth</h3><p>Why the pursuit of happiness makes it disappear the moment you believe you have arrived, and what avoiding pain quietly costs.</p><div class="meta"><span>Main article · 8 Micro Articles</span><span>Open the Topic →</span></div></a>
+    <a class="t" href="Anger%20Series/index.html"><span class="code">T03</span><h3>The Proximity OS</h3><p>How anger, avoidance, ego and emotional proximity silently distort judgment, leadership, relationships and strategy. Its framework and Toolkit are in the Framework Library.</p><div class="meta"><span>Main article · 8 Micro Articles</span><span>Open the Topic →</span></div></a>
+    <a class="t" href="The%20Identity%20That%20Was%20Edited/index.html"><span class="code">T02</span><h3>The Identity that was Edited</h3><p>How culture, education, language and memory were not simply erased, but renamed, reframed and redesigned.</p><div class="meta"><span>Main article · 5 Micro Articles</span><span>Open the Topic →</span></div></a>
+    <a class="t" href="Greatness.html"><span class="code">T01</span><h3>Cost of Greatness</h3><p>A map of how people relate to greatness, and why so many chase power instead of earning it.</p><div class="meta"><span>A narrative series</span><span>Open the Topic →</span></div></a>
+  </div>
+  <p class="note">Topics written before the current design keep their original look inside; their content is unchanged.</p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">Mind.Anchor</div>
-        <p style="max-width:34ch; font-size:14.5px;">A reflection and self-understanding platform exploring the patterns behind how we think, feel, react, and decide.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="https://mindanchor-jai.github.io/Articles/" target="_blank" rel="noopener">Articles</a></li>
-          <li><a href="https://mindanchor-jai.github.io/Framework/Library.html" target="_blank" rel="noopener">Framework Library</a></li>
-          <li><a href="https://mindanchor-jai.github.io/Forms/index.html" target="_blank" rel="noopener">Weekly Workbooks</a></li>
-          <li><a href="https://open.spotify.com/show/71PbRvkzViXHC6QlTNsN4w" target="_blank" rel="noopener">Podcast</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://mindanchor-jai.github.io/Newsletters/" target="_blank" rel="noopener">Anchored Intelligence</a></li>
-          <li><a href="https://www.linkedin.com/in/jainakra" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/mind.anchor_jai/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://x.com/MindAnchor_Jai" target="_blank" rel="noopener">X</a></li>
-          <li><a href="https://www.youtube.com/@MindAnchor_Jai" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>About</h4>
-        <ul>
-          <li><a href="https://mindanchor-jai.github.io/#about">Mind Anchor</a></li>
-          <li><a href="https://mindanchor-jai.github.io/#founder">Founder</a></li>
-          <li><a href="https://mindanchor-jai.github.io/#services">Services</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">© 2026 Mind Anchor. All rights reserved.</div>
-  </div>
-</footer>
-
-<script>
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:0.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
-
+<div id="ma-footer"></div>
+<script src="/assets/ma.js"></script>
 </body>
 </html>
