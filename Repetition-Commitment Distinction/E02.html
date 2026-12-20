@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ma:meta -->
+<title>Episode 02 · A Changed Route · Repetition–Commitment Distinction · Mind Anchor</title>
+<meta name="description" content="When someone stops doing something the way they used to, it is often read as giving up; but the method can be seen and the goal cannot, so the goal question has to be asked on its own.">
+<link rel="canonical" href="https://mindanchors.com/Articles/Repetition-Commitment%20Distinction/E02.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mind Anchor">
+<meta property="og:title" content="Episode 02 · A Changed Route · Mind Anchor">
+<meta property="og:description" content="Changing how you pursue something is not the same as dropping it: split the one decision into two, goal first and method second.">
+<meta property="og:url" content="https://mindanchors.com/Articles/Repetition-Commitment%20Distinction/E02.html">
+<meta property="og:image" content="https://mindanchors.com/assets/T07/E02/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1238">
+<!-- /ma:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/ma.css">
+<link rel="icon" href="/assets/emblem.svg">
+<style>
+/* T07 Episode 02. Same shell as the Micro Articles; Topic accent moss #4F6B3A, Topic Mark Tortoise. Text exactly as in T07-E02-episode-v1. */
+:root{--moss:#4F6B3A;--moss-l:#8FA878;--moss-d:#3A5029;--sand:#EFE6D2}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.72 Figtree,system-ui,sans-serif}
+.e7 *{box-sizing:border-box;min-width:0}
+.e7 h1,.e7 h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+.e7 p{margin:0 0 1em}
+.e7 a{color:var(--moss-d)}
+.e7 a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.col{max-width:680px;margin:0 auto}
+.kicker{display:block;font:700 12px/1.4 Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--moss)}
+
+.hero{position:relative;background:var(--navy);color:var(--ivory);overflow:hidden}
+.hero img{display:block;width:100%;height:clamp(260px,46vw,520px);object-fit:cover;object-position:center 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,18,56,.96) 0%,rgba(11,18,56,.35) 55%,rgba(11,18,56,0) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 max(5vw,18px) clamp(28px,4vw,48px)}
+.hero .row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.hero .mark{width:48px;height:48px;flex:0 0 auto;border-radius:50%;background:var(--sand);object-fit:contain}
+.hero .mark.gone{display:none}
+.hero .kicker{color:var(--gold)}
+.hero h1{font-size:clamp(36px,6vw,64px);color:var(--ivory)}
+
+.top{background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(32px,5vw,56px) max(5vw,18px)}
+.sum{font-size:clamp(18px,1.9vw,20px);color:var(--navy)}
+.real{border-left:4px solid var(--moss);background:#fff;padding:18px 22px 6px;margin:0 0 22px}
+.real .kicker{margin-bottom:8px}
+.real p{font-family:"Young Serif",Georgia,serif;font-size:clamp(19px,2.2vw,23px);line-height:1.45;color:var(--navy)}
+.corr{font-size:15.5px;color:var(--mute)}
+.corr b{color:var(--navy)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}
+.meta a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--moss)}
+
+.body{padding:clamp(40px,6vw,72px) max(5vw,18px) clamp(24px,4vw,40px)}
+.part{margin:0 0 clamp(30px,4vw,44px)}
+.part h2{font-size:clamp(24px,2.8vw,30px);color:var(--navy);margin:0 0 14px;display:flex;align-items:baseline;gap:12px}
+.part h2 span{font:700 13px/1 Figtree,sans-serif;letter-spacing:.14em;color:var(--moss);border:1px solid var(--moss);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;flex:0 0 auto;transform:translateY(-3px)}
+.lvl{display:block;font-size:14px;font-weight:600;color:var(--moss-d);margin-top:-.4em}
+
+.mirror{background:var(--navy);color:var(--ivory);text-align:center;padding:clamp(64px,10vw,120px) max(6vw,20px)}
+.mirror h2{font:700 12px/1.4 Figtree,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 26px}
+.mirror p{font-family:"Young Serif",Georgia,serif;font-size:clamp(24px,3.6vw,40px);line-height:1.3;max-width:20em;margin:0 auto}
+.mirror .go{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:36px}
+.mirror .go a{font:600 14px Figtree,sans-serif;color:var(--ivory);text-decoration:none;border:1px solid rgba(226,184,78,.55);padding:9px 15px;transition:background .2s,color .2s}
+.mirror .go a:hover{background:var(--gold);color:var(--navy)}
+
+.refs{padding:clamp(44px,6vw,72px) max(5vw,18px) 24px;font-size:15.5px;line-height:1.6}
+.refs h2{font-size:clamp(22px,2.6vw,28px);color:var(--navy);margin-bottom:12px}
+.refs h2+p{color:var(--mute)}
+.lv{width:100%;border-collapse:collapse;margin:0 0 36px}
+.lv th,.lv td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+.lv th{font:700 11px/1.4 Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);border-top:0}
+.lv td:last-child{color:var(--moss-d);font-weight:600;width:40%}
+.refs ul{list-style:none;padding:0;margin:0}
+.refs li{padding:12px 0;border-top:1px solid var(--line);margin:0}
+.refs li:last-child{border-bottom:1px solid var(--line)}
+.refs a{word-break:break-all}
+
+.next{padding:28px max(5vw,18px) clamp(56px,8vw,96px)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.pn > *{display:block;background:#fff;border:1px solid var(--line);padding:16px 18px;text-decoration:none;color:var(--navy);font-weight:600;line-height:1.35}
+.pn small{display:block;font:700 11px/1.4 Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:6px}
+.pn .r{text-align:right}
+.pn a:hover{border-color:var(--moss)}
+.pn .soon{color:var(--mute);font-weight:500;background:transparent;border-style:dashed}
+.pn .blank{visibility:hidden}
+.back{display:flex;flex-wrap:wrap;gap:10px}
+.back a{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;border:1px solid var(--moss);padding:9px 15px;transition:background .2s,color .2s}
+.back a:hover{background:var(--moss);color:var(--ivory)}
+@media(max-width:560px){body{font-size:17px}.pn{grid-template-columns:1fr}.pn .r{text-align:left}.pn .blank{display:none}.lv td:last-child{width:45%}}
+</style>
+</head>
+<body>
+<div id="ma-header"></div>
+<main class="e7">
+
+<header class="hero">
+  <img src="/assets/T07/E02/moment.jpg" alt="At first light on open upland ground, a fox speaks to a lion resting its chin on its paw beside a trail of flat stones that runs past a rock towards the sunrise.">
+  <div class="in"><div class="col">
+    <div class="row"><img class="mark" src="Tortoise.png" alt="Tortoise, the Topic Mark" width="48" height="48" onerror="this.classList.add('gone')"><span class="kicker">T07 · Repetition–Commitment Distinction · Episode 02 of 07</span></div>
+    <h1>A Changed Route</h1>
+  </div></div>
+</header>
+
+<section class="top" aria-label="Summary">
+  <div class="col">
+    <p class="sum">When someone stops doing something the way they used to, it is often read as giving up; but the method can be seen and the goal cannot, so a change of method and an abandonment look the same from outside, and the goal question has to be asked on its own.</p>
+    <div class="real"><span class="kicker">The realization</span><p>Changing how you pursue something is not the same as dropping it: split the one decision into two, goal first and method second, and many “did you quit?” moments have a clearer answer than they first seemed to.</p></div>
+    <p class="corr"><b>The misunderstanding corrected:</b> that when the old routine stops, the pursuit has stopped.</p>
+    <div class="meta"><span>Released Monday 21 December 2026</span><a href="07(02).html">Micro Article: A changed route</a><a href="07(00).html">Main article</a></div>
+  </div>
+</section>
+
+<section class="body" aria-label="The Episode">
+  <div class="col">
+    <article class="part rv">
+      <h2><span>1</span>Recognition</h2>
+      <p>For a year you wrote every morning before work. Same table, same hour, before the day began. Then your schedule changed. The mornings stopped working, so you moved the writing to long sessions at the weekend.</p>
+      <p>A few weeks later a friend asks, kindly, whether you’ve given up on the book. You open your mouth and aren’t sure what to say.</p>
+      <p>Or you are the one asking. Your partner stops going to the gym at six in the morning and starts walking in the evenings, and you hear yourself say they’ve given up.</p>
+    </article>
+    <article class="part rv">
+      <h2><span>2</span>Tension</h2>
+      <p>Both readings rest on something real. The morning sessions did stop. The early gym trips did stop. Something ended.</p>
+      <p>What isn’t clear, from outside and sometimes from inside, is what ended: the goal, or only the way of reaching it.</p>
+      <p>The hesitation is the telling part. You know the book is still being written. Yet the question lands, because the thing anyone could see, you at the table every morning, is gone. A pursuit that is still alive gets described as one that has ended, and the person still doing the work is left without a ready answer to a verdict drawn from the calendar.</p>
+    </article>
+    <article class="part rv">
+      <h2><span>3</span>Explanation</h2>
+      <p>The sources Mind Anchor works from give no single established name for this exact confusion. That should be said plainly rather than covered with a borrowed term.</p>
+      <p>What they do contain are two research literatures that sit on either side of any decision to stop. One studies goal disengagement: Wrosch, Scheier, Carver and Schulz (2003), “The importance of goal disengagement in adaptive self-regulation: When giving up is beneficial”, <em>Self and Identity</em> 2(1), 1–20. The other studies the sunk-cost effect: Arkes and Blumer (1985), “The psychology of sunk cost”, <em>Organizational Behavior and Human Decision Processes</em> 35(1), 124–140. Both are cited here by title and field only; this Episode states no findings from either. Their existence marks the ground this Episode stands on: stopping is a serious subject of study, and so is continuing. Neither is automatically right.</p>
+      <p class="lvl">Level: requires validation (Mind Anchor’s reading of what the two literatures, taken together, imply).</p>
+      <p>The mechanism is a merger of two decisions. Between “keep going” and “give up” sit two separate questions that usually get answered as one. Do I keep the goal? Do I keep the method?</p>
+      <p>A change of method is visible. The goal is not. So whoever is watching, a friend, a partner or you, reads the visible change as an answer to the invisible question. An adjustment and an abandonment produce the same outward sign: the old routine stops. From the outside, there is nothing to tell them apart.</p>
+      <p class="lvl">Level: requires validation (Mind Anchor’s interpretation).</p>
+    </article>
+    <article class="part rv">
+      <h2><span>4</span>Realization</h2>
+      <p>Telling an adaptive change of method apart from the abandonment of a worthwhile pursuit is a scoped gap in what the verified sources cover. That is not a claim that the question has never been studied. The distinction that follows is Mind Anchor’s own.</p>
+      <p class="lvl">Level: requires validation.</p>
+      <p>The distinction is to separate the two questions and ask the goal question on its own. Is the book still being written? Is fitness still the aim? If so, the method has changed and the pursuit has not.</p>
+      <p>So the common belief, that when the old routine stops the pursuit has stopped, reads the method as if it were the goal. Changing how you pursue something is not the same as dropping it.</p>
+      <p>Which means the friend’s question has two honest answers, not one. The mornings: yes, those stopped. The book: no.</p>
+      <p>This is an observational lens, not an established finding. It does not say every change of method is wise, and it does not say every goal should be kept. Some goals are rightly let go. That is the other half of the same separation: asked on its own, the goal question can also come back with a no.</p>
+    </article>
+  </div>
+</section>
+
+<section class="mirror" aria-labelledby="mq">
+  <h2 id="mq" class="rv">5 · Reflection · Mirror question</h2>
+  <p class="rv d1"><em>Think of a change you made that someone called giving up. If you ask only about the goal, what is the answer?</em></p>
+  <div class="go rv d2"><a href="/#selfcheck">Take the Self-check</a><a href="/Forms/T07/E02/workbook/">Open the Workbook</a><a href="/Newsletters/Issue31.html">Read Issue 31</a></div>
+</section>
+
+<section class="refs" aria-labelledby="lvls">
+  <div class="col">
+    <h2 id="lvls">Claim levels</h2>
+    <p>How far each claim in this Episode can be carried.</p>
+    <table class="lv">
+      <thead><tr><th scope="col">Claim</th><th scope="col">Level</th></tr></thead>
+      <tbody>
+        <tr><td>The Moment (writing moved to weekends; a friend asks if you’ve given up)</td><td>Case-specific (a composite, recognisable situation, not data)</td></tr>
+        <tr><td>No single established name for this confusion in the verified sources</td><td>Case-specific to these sources (a statement about the Pack, not about all research)</td></tr>
+        <tr><td>Goal disengagement and sunk cost exist as research literatures on either side of a decision to stop</td><td>Directly transferable as bibliographic fact (citations verified by metadata); no findings asserted</td></tr>
+        <tr><td>Stopping and continuing are each not automatically right</td><td>Requires validation (Mind Anchor’s reading)</td></tr>
+        <tr><td>One decision is really two (goal, method); the visible method is read as an answer about the invisible goal</td><td>Requires validation (Mind Anchor interpretation)</td></tr>
+        <tr><td>Ask the goal question on its own</td><td>Requires validation (observational lens, Source Pack gap D1)</td></tr>
+      </tbody>
+    </table>
+    <h2 id="src">Sources</h2>
+    <ul><li>Wrosch, Scheier, Carver &amp; Schulz (2003). The importance of goal disengagement in adaptive self-regulation: When giving up is beneficial. <em>Self and Identity</em>, 2(1), 1–20. <a href="https://doi.org/10.1080/15298860309021" rel="noopener">https://doi.org/10.1080/15298860309021</a> Cited by title and field only; no findings stated.</li><li>Arkes &amp; Blumer (1985). The psychology of sunk cost. <em>Organizational Behavior and Human Decision Processes</em>, 35(1), 124–140. <a href="https://doi.org/10.1016/0749-5978(85)90049-4" rel="noopener">https://doi.org/10.1016/0749-5978(85)90049-4</a> Cited by title and field only; no findings stated.</li></ul>
+  </div>
+</section>
+
+<nav class="next" aria-label="Continue with this Topic">
+  <div class="col">
+    <div class="pn"><a href="E01.html"><small>Previous · Episode 01</small>One Missed Day</a><span class="r soon"><small>Next · Episode 03</small>Coming Monday 28 December</span></div>
+    <div class="back"><a href="07(02).html">Micro Article</a><a href="07(00).html">Main article</a><a href="./">This Topic</a><a href="/#topics">All Episodes</a></div>
+  </div>
+</nav>
+
+</main>
+<div id="ma-footer"></div>
+<script src="/assets/ma.js"></script>
+</body>
+</html>
